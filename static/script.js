@@ -166,8 +166,9 @@ document.addEventListener('DOMContentLoaded', function() {
         img.src = movie.poster;
         img.alt = movie.title;
         img.onerror = function() {
-            // Fallback if image fails to load
-            this.src = '/api/image-proxy?url=bG9jYWw6Ly9wbGFjZWhvbGRlcj90aXRsZT1FcnJvcg==&title=Error';
+            // Fallback if image fails to load - generate placeholder with actual movie title
+            const encodedUrl = btoa(`local://placeholder?title=${movie.title}`);
+            this.src = `/api/image-proxy?url=${encodedUrl}&title=${encodeURIComponent(movie.title)}`;
         };
 
         const overlay = document.createElement('div');
